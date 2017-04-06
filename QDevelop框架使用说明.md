@@ -1,7 +1,6 @@
 # QDevelop使用说明
-[TOC]
-##基本环境说明
-###一、基于maven的项目环境配置
+## 基本环境说明
+### 一、基于maven的项目环境配置
 ```
 <!--maven私服配置-->
 <repositories>
@@ -26,8 +25,8 @@
 	</dependency>
 </dependencies>
 ```
-###二、配置文件说明
-####1、SQL模版文件规则
+### 二、配置文件说明
+#### 1、SQL模版文件规则
 * 1）sql模版文件必须以.sql.xml结尾
 * 2）sql模版可以存在于项目内任何地方（包括依赖jar包内）
 * 3）sql模版xml的root节点必须为“SQLConfig”，子节点必须为“property”
@@ -54,7 +53,7 @@ __Demo配置__
 	</property>
 </SQLConfig>
 ```
-####2、配置文件properties说明
+#### 2、配置文件properties说明
 * 1）默认加载项目内所有叫“qdevelop-prop.properties”的配置文件（包括jar包内的）
 * 2）默认加载项目内文件夹名叫“/props/”下所有的*.properties的文件
 
@@ -97,7 +96,7 @@ String val = QProperties.genInstance().getJsonValue("test_status","3");
 #此时val值即为：暂定
 ```
 
-####3、log4j日志配置说明
+#### 3、log4j日志配置说明
 * 1）系统会加载项目内所有叫“qdevelop-log.properties”的日志配置文件（包含jar包内的配置文件）
 
 _qdevelop中的log4j配置很好的支持动态配置，例：_
@@ -112,7 +111,7 @@ log4j.appender.sqlExcute.append=true
 ```
 以上为系统的sql日志输出配置，此配置仅有一个，其中配置部分有一个特殊变量“{SYSNAME}”，此变量只有在“qdevelop-log.properties”配置中加载后，才能正确变更为当前运行项目的项目名
 
-####4、数据库配置说明
+#### 4、数据库配置说明
 * 项目内取数据库配置名为“qdevelop-database.xml”（包括jar包内的配置）
 * 此工程目前基于DBCP数据库连接池来实现底层数据库库连接
 
@@ -136,7 +135,7 @@ _示例_
 	</connect>
 </database-config>
 ```
-####5、插件配置说明
+#### 5、插件配置说明
 * sql模版会加载项目内所有名为“qdevelop-formatter.xml”的插件配置文件（包括jar包内的配置）
 
 系统默认插件配置示例（具体用法详见【QDevelop应用插件说明】）：
@@ -168,8 +167,8 @@ _示例_
 ```
 
 
-##基于SQL模版请求参数说明
-###一、特殊请求参数
+## 基于SQL模版请求参数说明
+### 一、特殊请求参数
 ```
 	index ： 【通用】作为sql配置的唯一请求索引
 	page  ： 【查询可用】sql请求当前分页
@@ -177,8 +176,8 @@ _示例_
 	order ： 【查询可用】可以动态拼出排序条件
 ```
 
-###二、查询请求
-####1、查询SQL三种模版配置方式
+### 二、查询请求
+#### 1、查询SQL三种模版配置方式
 > _1)全部指明参数_
 ```xml
 <properties index="testSelect" connect="test">
@@ -216,7 +215,7 @@ __执行时sql语句为（实际执行时是预编译方式）：__
 ```sql
 select * from A where name='test' and aid=1 order by name desc,aid asc limit 5,10;
 ```
-####2、查询SQL基于动态参数模版请求说明
+#### 2、查询SQL基于动态参数模版请求说明
 __sql模版示例__
 ```xml
 <properties index="testSelect" connect="test">
@@ -305,8 +304,8 @@ IDBResult rb = DatabaseFactory.getInstance().queryDatabase(query);
 select * from A where name='test' and (aid<10 or aid>20) and ctime>'2012-01-01' and ctime<'2012-02-01' order by aid desc;
 ```
 
-###三、数据库更新请求参数说明
-####1、更新请求基本使用
+### 三、数据库更新请求参数说明
+#### 1、更新请求基本使用
 ```xml
 <!--测试SQL配置-->
 <properties index="updateBatchTest" explain="同时更新A,B表的名称" connect="test">
@@ -330,7 +329,7 @@ update A set name='testAName',ctime = now() where aid = 1;
 update B set title='testBTitle',aid=1,ctime = now() where bid = 2;
 ```
 
-####2、插入后记录自增ID的多sql执行
+#### 2、插入后记录自增ID的多sql执行
 > 典型应用为插入主表A一条数据，同时根据主表自增ID关联记录操作日志
 
 ```xml
@@ -357,7 +356,7 @@ insert into A(name,ctime) value ('testAName',now());
 insert into B(aid,title,ctime) value(10,'testBTitle',now());
 ```
 
-####4、同一SQL模版的批量操作
+#### 4、同一SQL模版的批量操作
 
 _指定单列值进行批量操作_
 ```xml
@@ -431,7 +430,7 @@ update B set title='test1',aid=1,ctime = now() where bid = 2;
 update B set title='test2',aid=1,ctime = now() where bid = 3;
 update B set title='test3',aid=1,ctime = now() where bid = 4;
 ```
-####5、高级定制sql模版配置
+#### 5、高级定制sql模版配置
 ```xml
 <properties index="updateBatchTest" explain="同时更新A,B表的名称" connect="test">
  <sql>update A set name='$[name]',ctime = now() where aid = $[aid]</sql>
@@ -454,11 +453,11 @@ update B set title='test3',aid=1,ctime = now() where bid = 4;
   update B set title='$[title]',aid=$[aid],ctime = now() where bid = $[bid]</sql>
 </properties>
 ```
-##QDvelop应用插件说明
+## QDvelop应用插件说明
 > 综述：为方便使用过程中实现各类型的自定义操作，本系统基于AOP的思路，支持各类自定义的插件开发，同时系统提供了部分常用插件
 
 
-####1、系统常用插件（已在底层包内存在，可直接使用）
+#### 1、系统常用插件（已在底层包内存在，可直接使用）
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <data-formatter>
@@ -495,7 +494,7 @@ update B set title='test3',aid=1,ctime = now() where bid = 4;
 	
 </data-formatter>
 ```
-####2、使用实例准备
+#### 2、使用实例准备
 1）测试数据库（比如目前有两个数据库 user_center & order_center）
 ```sql
 --	user_center库中建测试表
