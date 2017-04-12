@@ -17,18 +17,18 @@
     2、修改src/main/resource/qdevelop-database.xml
 
 二、qdevelop-service中包含通用接口一览：
-    1、通用查询接口：/svr/ajax/query 
+    1、通用查询接口：/svr/ajax/query.json or /svr/ajax/query.jsonp
     参考实现类：cn.qdevelop.service.common.api.AjaxQuery
 
-    2、通用总计查询接口：/svr/ajax/queryCount
+    2、通用总计查询接口：/svr/ajax/queryCount.json or /svr/ajax/queryCount.jsonp  
     参考实现类：cn.qdevelop.service.common.api.AjaxQueryCount
 
-    3、通用基于bootstrap中的dataTables表格结构数据查询接口：/svr/ajax/dataTables
+    3、通用基于bootstrap中的dataTables表格结构数据查询接口：/svr/ajax/dataTables.json or /svr/ajax/dataTables.jsonp
     参考实现类：cn.qdevelop.service.common.api.DataTables
 
-    4、通用表单提交处理接口：/svr/ajax/formCommit
+    4、通用表单提交处理接口：/svr/ajax/formCommit.json or /svr/ajax/formCommit.jsonp
     参考实现类：cn.qdevelop.service.common.api.FormCommit
 
-    5、通用文件上传接口：/svr/ajax/fileUpload
+    5、通用文件上传接口：/svr/ajax/fileUpload.json or /svr/ajax/fileUpload.jsonp
     参考实现类：cn.qdevelop.service.common.file.FileUploadStore
 ``` 
