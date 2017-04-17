@@ -13,7 +13,7 @@
 注意事项：
 ``` 
 测试demo前注意事项
-    1、使用本DEMO之前，请先自行建立数据库qd_product_center，导入SQL配置：qd_product_center.sql
+    1、使用本DEMO之前，请先自行启动数据库，导入SQL配置：mysql_demo.sql
     2、修改src/main/resource/qdevelop-database.xml
 ```
 [Demo访问链接说明](https://github.com/janson00/qdevelop/wiki/Demo%E6%B5%8B%E8%AF%95URL)
