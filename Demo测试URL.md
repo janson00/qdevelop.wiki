@@ -1,9 +1,9 @@
 ```
 
 #手动热加载数据库配置文件
-http://127.0.0.1:8080/qdevelop-demo/svr/sys/reload?act=sqlConfig
+/svr/sys/reload?act=sqlConfig
 #手动热加载properties配置文件
-http://127.0.0.1:8080/qdevelop-demo/svr/sys/reload?act=properties
+/svr/sys/reload?act=properties
 
 
 #前台调用properties字典内容
