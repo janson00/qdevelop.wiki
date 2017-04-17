@@ -8,7 +8,7 @@
    安全：经历过白客联盟的安全渗透测试后的安全沉淀，本框架在应用层面的安全相对可靠
 ```
 
-## 试用
+## DEMO试用
 *DEMO下载地址：https://github.com/janson00/qdevelop-demo*
 注意事项：
 ``` 
