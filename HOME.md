@@ -8,12 +8,17 @@
    安全：经历过白客联盟的安全渗透测试后的安全沉淀，本框架在应用层面的安全相对可靠
 ```
 
-## DEMO试用
+## DEMO极速体验
 *DEMO下载地址：https://github.com/janson00/qdevelop-demo*
 注意事项：
 ``` 
 测试demo前注意事项
     1、使用本DEMO之前，请先自行启动数据库，导入SQL配置：mysql_demo.sql
     2、修改src/main/resource/qdevelop-database.xml
+```
+
+启动数据模拟器，灌入数据
+```java
+new  cn.qdevelop.demo.Start().loadTestData();
 ```
 [Demo访问链接说明](https://github.com/janson00/qdevelop/wiki/Demo%E6%B5%8B%E8%AF%95URL)
