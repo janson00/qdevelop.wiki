@@ -12,7 +12,7 @@
 ## 二、系统默认自带插件
 ### 1、[date-formatter] 基于日期类型格式化显示
 *qdevelop-formatter.xml中定义：*
-```
+```xml
 <!--日期类型的数据进行格式化，详见java中SimpleDateFormat的日期格式化配置方式 -->
 <result-formatter name="date-formatter" class="cn.qdevelop.core.formatter.impl.DateStyleFormatter">
 	<result-key>当前结果集字段名</result-key>
@@ -20,7 +20,7 @@
 </result-formatter>
 ```
 *使用方法：*
-```
+```xml
 <property index="xxx" connect="xxx" explain="xxx">
   <formatter>
     <!-- result-key可以定义多日期值，以半角逗号“,”隔开；data-style是以java标准日志格式化定义，需要分不同格式时也以半角逗号隔开 -->
@@ -36,7 +36,7 @@
 
 ### 2、[prop-formatter] 基于配置的状态值翻译
 *qdevelop-formatter.xml中定义：*
-```
+```xml
 <!--利用properties配置，数据进行字典对应翻译关系-->
 <result-formatter name="prop-formatter" class="cn.qdevelop.core.formatter.impl.PropTranFormatter">
 	<result-key>当前结果集字段名</result-key>
@@ -50,7 +50,7 @@ status_dict={0:"新建",1:"正常",2:"待审核",3:"删除"}
 src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 ```
 2、sqlConfig中的使用
-```
+```xml
 <property index="xxx" connect="xxx" explain="xxx">
   <formatter>
     <!-- result-key可以定义多状态值，以半角逗号“,”隔开；prop-key同步指定多配置的key，以半角逗号隔开 -->
@@ -66,7 +66,7 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 
 ### 3、[left-join-formatter] 夸库／同库 类leftjoin关联查询
 *qdevelop-formatter.xml中定义：*
-```
+```xml
 <!--利用已配置sql模版，进行结果集关联操作，类似leftjoin功能，可轻易实现夸库查询-->
 <result-formatter name="left-join-formatter" class="cn.qdevelop.core.formatter.impl.LeftJoinFormatter">
 	<result-key>当前结果集字段名</result-key>
@@ -76,7 +76,7 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 </result-formatter>
 ```
 *使用方法：*
-```
+```xml
 <property index="test_formatter_index" connect="xxx1" explain="xxx">
   <sql>select id,name,age from user</sql
 </property>
