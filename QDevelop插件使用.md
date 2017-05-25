@@ -197,10 +197,10 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 
 ```xml
 <property index="insertXXX" connect="xxx1" explain="xxx">
-  <formatter>
+  <param-formatter>
     <!-- 参数content中含有敏感词的话，将参数status设置为0 -->
     <sensitive-wd-parameter param-key="content" status-key="status" status-expect="0" />   
-  </formatter>
+  </param-formatter>
   <sql>insert A(content,status, ...) value ('$[content]',$[status], ...)</sql>
 </property>
 
