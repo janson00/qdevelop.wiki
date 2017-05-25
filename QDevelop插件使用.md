@@ -221,3 +221,69 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 
 ```
 
+### 2、[qdevelop-id-client] 获取非重复乱序ID
+> *项目插件pom.xml引用*
+
+```xml
+<dependency>
+  <groupId>cn.qdevelop</groupId>
+  <artifactId>qdevelop-id-client</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+</dependency>
+```
+
+> *插件使用配置*
+
+```
+#需要在本地项目新建服务端配置：plugin-config/qdevelop-id-client.properties
+#其中配置项：
+
+#ID生成器server端服务地址
+server_ip=127.0.0.1 
+#ID生存器server端的端口
+server_port=65500
+```
+
+
+> *JAVA直接调用*
+
+```java
+  String id = IDGenerate.getInstance().getIDStr("app-id-name",6,2);
+```
+
+> *qdevelop-formatter.xml 插件定义*
+
+```xml
+<!-- ID自动生成参数插件，默认生成6位的ID，可以通过使用时指定digit来调整 -->
+<param-formatter name="id-generate-parameter" class="cn.qdevelop.plugin.id.client.formatter.IDGenerateFormatter">
+  <!-- 指定生成的参数key名称 -->
+  <param-key>参数名</param-key>
+  <!-- 指定唯一应用名称，一般写成表名即可 -->
+  <app-id-name>应用ID名称</app-id-name>
+  <!-- 非必填参数
+  <wrapper>自定义内容，例WX-开头： WX-{ID}</wrapper>
+  <digit>需要几位数字，默认6位</digit>
+  <buffer>一次性从服务端获取数量，默认一次取5条</buffer> 
+  -->
+</param-formatter>
+```
+
+> *使用方法：*
+
+```xml
+<property index="insertXXX" connect="xxx1" explain="xxx">
+  <formatter>
+    <!-- 参数content中含有敏感词的话，将参数status设置为0， -->
+    <id-generate-parameter param-key="tdt_id" app-id-name="test_demo_table" />   
+  </formatter>
+  <sql>insert test_demo_table(tdt_id,status, ...) value ('$[tdt_id]',$[status], ...)</sql>
+</property>
+
+```
+> *输出结果：*
+
+```
+执行时，请求参数中会生成一个键值对： tdt_id=xxxxxx
+
+```
+
