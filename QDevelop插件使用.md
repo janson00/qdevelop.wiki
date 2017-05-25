@@ -7,6 +7,7 @@
     使用方法： <result-formatter><*-formatter result-key="*" /></result-formatter>
 3、定义为：*-hook      插件名的，均为对数据库更新时，进行控制和处理的，
     使用方法： <update-hook><*-hook /></update-hook>
+4、重复类型的插件，可多次叠加使用
 ```
 
 ## 二、系统默认自带插件
