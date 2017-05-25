@@ -258,7 +258,10 @@ server_port=65500
 <param-formatter name="id-generate-parameter" class="cn.qdevelop.plugin.id.client.formatter.IDGenerateFormatter">
   <!-- 指定生成的参数key名称 -->
   <param-key>参数名</param-key>
-  <!-- 指定唯一应用名称，一般写成表名即可 -->
+  <!-- 指定唯一应用名称，一般写成表名即可;
+       名称以random开头的，当到达数值上限后，会自动从头开始循环使用，保证digit位数
+       非random开头时，当到达数值上限后，会自动在首位增长一位或多位
+   -->
   <app-id-name>应用ID名称</app-id-name>
   <!-- 非必填参数
   <wrapper>自定义内容，例WX-开头： WX-{ID}</wrapper>
