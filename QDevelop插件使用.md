@@ -152,7 +152,8 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 ```
 
 ### 1、[qdevelop-sensitive-word-filter] 关键词过滤
-> 项目插件pom.xml引用
+### 1、[qdevelop-sensitive-word-filter] 关键词过滤
+> *项目插件pom.xml引用*
 
 ```xml
 <dependency>
@@ -162,7 +163,7 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 </dependency>
 ```
 
-> 插件使用配置
+> *插件使用配置*
 
 ```
 插件包内默认带一个敏感辞典；
@@ -171,9 +172,52 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 ```
 
 
-> JAVA直接调用
+> *JAVA直接调用*
 
 ```java
   String returnIncludeSensitiveWords = KeyWordFinder.getInstance().findKeyWord("目标文字");
+```
+
+> *qdevelop-formatter.xml 插件定义*
+
+```xml
+<!--对文本中还有敏感词时，将参数中某一字段设定成预期值-->
+  <param-formatter name="sensitive-wd-parameter" class="cn.qdevelop.plugin.sensitiveword.formatter.SensitiveWordFilter">
+    <param-key>内容参数名</param-key>
+    <status-key>状态参数名</status-key>
+    <status-expect>状态预期值，确认触发敏感词之后的状态值</status-expect>
+  </param-formatter>
+  
+  <!--将读出来的数据含有敏感词时，替换成**-->
+  <result-formatter name="sensitive-wd-formatter" class="cn.qdevelop.plugin.sensitiveword.formatter.SensitiveFilterFormatter">
+    <result-key>当前结果集字段名</result-key>
+  </result-formatter>
+```
+
+> *使用方法：*
+
+```xml
+<property index="insertXXX" connect="xxx1" explain="xxx">
+  <formatter>
+    <!-- 参数content中含有敏感词的话，将参数status设置为0 -->
+    <sensitive-wd-parameter param-key="content" status-key="status" status-expect="0" />   
+  </formatter>
+  <sql>insert A(content,status, ...) value ('$[content]',$[status], ...)</sql>
+</property>
+
+<property index="selectXXX" connect="xxx2" explain="xxx">
+  <formatter>
+    <!-- 结果集列名为content中，如果含有敏感词的话，全部替换为**显示出来 -->
+    <sensitive-wd-formatter result-key="content" />   
+  </formatter>
+  <sql>select content,status,...</sql>
+</property>
+```
+> *输出结果：*
+
+```
+1）执行insertXXX时，当content中含有敏感词时，无论参数status给予何值，最后执行时，status=0
+2）执行selectXXX时，当content内容中含有敏感词时，全部会被替换成**
+
 ```
 
