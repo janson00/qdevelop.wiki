@@ -10,7 +10,7 @@
 ```
 
 ## 二、系统默认自带插件
-### 1、基于日期类型格式化显示
+### 1、[date-formatter] 基于日期类型格式化显示
 *qdevelop-formatter.xml中定义：*
 ```
 <!--日期类型的数据进行格式化，详见java中SimpleDateFormat的日期格式化配置方式 -->
@@ -22,11 +22,75 @@
 *使用方法：*
 ```
 <property index="xxx" connect="xxx" explain="xxx">
-<formatter>
+  <formatter>
     <!-- result-key可以定义多日期值，以半角逗号“,”隔开；data-style是以java标准日志格式化定义，需要分不同格式时也以半角逗号隔开 -->
     <date-formatter result-key="ctime,utime" date-style="yyyy-MM-dd HH:mm" />   
-</formatter>
-<sql>...</sql
+  </formatter>
+  <sql>...</sql>
 </property>
+```
+*输出结果：*
+```
+结果集中含有ctime和utime的日期类型的结果，将格式化成“yyyy-MM-dd HH:mm”
+```
+
+### 2、[prop-formatter] 基于配置的状态值翻译
+*qdevelop-formatter.xml中定义：*
+```
+<!--利用properties配置，数据进行字典对应翻译关系-->
+<result-formatter name="prop-formatter" class="cn.qdevelop.core.formatter.impl.PropTranFormatter">
+	<result-key>当前结果集字段名</result-key>
+	<prop-key>配置文件中的名称</prop-key>
+</result-formatter>
+```
+*使用方法：*
+1、src/main/resources/props中的任意一配置文件*.properties中增加一配置
+```
+status_dict={0:"新建",1:"正常",2:"待审核",3:"删除"}
+src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
+```
+2、sqlConfig中的使用
+```
+<property index="xxx" connect="xxx" explain="xxx">
+  <formatter>
+    <!-- result-key可以定义多状态值，以半角逗号“,”隔开；prop-key同步指定多配置的key，以半角逗号隔开 -->
+    <prop-formatter result-key="status,src" prop-key="status_dict,src_dict" />   
+  </formatter>
+  <sql>...</sql>
+</property>
+```
+*输出结果：*
+```
+结果集中根据定义的result-key，新加两列状态翻译值：__status和__src
+```
+
+### 3、[left-join-formatter] 夸库／同库 类leftjoin关联查询
+*qdevelop-formatter.xml中定义：*
+```
+<!--利用已配置sql模版，进行结果集关联操作，类似leftjoin功能，可轻易实现夸库查询-->
+<result-formatter name="left-join-formatter" class="cn.qdevelop.core.formatter.impl.LeftJoinFormatter">
+	<result-key>当前结果集字段名</result-key>
+	<left-join>sqlConfig中定义的其他结果集index</left-join>
+	<on-key>结果集中的对应关联的字段名</on-key>
+ 	<columns>获取结果集中的对应的字段名,结果集自定义别名采用sql语句as的写法</columns>
+</result-formatter>
+```
+*使用方法：*
+```
+<property index="test_formatter_index" connect="xxx1" explain="xxx">
+  <sql>select id,name,age from user</sql
+</property>
+
+<property index="xxx" connect="xxx2" explain="xxx">
+  <formatter>
+    <left-join-formatter result-key="uid" left-join="test_formatter_index" 
+           on-key="id" columns="name as user_name,age" />   
+  </formatter>
+  <sql>select uid,... xxxx</sql>
+</property>
+```
+*输出结果：*
+```
+结果集中新加两列leftjoin结果集之后的值，user_name和age
 ```
 
