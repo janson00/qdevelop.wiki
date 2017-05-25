@@ -26,7 +26,7 @@
     <!-- result-key可以定义多日期值，以半角逗号“,”隔开；data-style是以java标准日志格式化定义，需要分不同格式时也以半角逗号隔开 -->
     <date-formatter result-key="ctime,utime" date-style="yyyy-MM-dd HH:mm" />   
   </formatter>
-  <sql>...</sql>
+  <sql>select ...</sql>
 </property>
 ```
 *输出结果：*
@@ -56,7 +56,7 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
     <!-- result-key可以定义多状态值，以半角逗号“,”隔开；prop-key同步指定多配置的key，以半角逗号隔开 -->
     <prop-formatter result-key="status,src" prop-key="status_dict,src_dict" />   
   </formatter>
-  <sql>...</sql>
+  <sql>select ...</sql>
 </property>
 ```
 *输出结果：*
@@ -86,11 +86,53 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
     <left-join-formatter result-key="uid" left-join="test_formatter_index" 
            on-key="id" columns="name as user_name,age" />   
   </formatter>
-  <sql>select uid,... xxxx</sql>
+  <sql>select uid,...</sql>
 </property>
 ```
 *输出结果：*
 ```
 结果集中新加两列leftjoin结果集之后的值，user_name和age
+```
+### 4、[encrypt-num-parameter] 对敏感数据进行加密存储
+*qdevelop-formatter.xml中定义：*
+```xml
+<!-- 对数值参数加密存储，例手机号，身份证，银行卡号等敏感信息 -->
+<param-formatter name="encrypt-num-parameter" class="cn.qdevelop.core.formatter.impl.EncryptNumberFormatter">	
+	<param-key>需要加密的参数key</param-key>	
+</param-formatter>
+```
+*使用方法：*
+```xml
+<property index="xxx" connect="xxx2" explain="xxx">
+  <param-formatter>
+    <encrypt-num-parameter param-key="mobile" />   
+  </param-formatter>
+  <sql>insert A(mobile,...) value ($[mobile],...)</sql>
+</property>
+```
+*输出结果：*
+```
+请求参数中含有手机号key为mobile时，对手机号进行加密后，再放回请求参数中
+```
+### 5、[decrypt-num-formatter] 对加密存储后敏感数据解密显示
+*qdevelop-formatter.xml中定义：*
+```xml
+<!-- 对数值加密数值进行解密，例手机号，身份证，银行卡号等敏感信息 -->
+<result-formatter name="decrypt-num-formatter" class="cn.qdevelop.core.formatter.impl.DecryptNumberFormatter">
+	<result-key>需要解密的结果集字段名</result-key>
+</result-formatter>
+```
+*使用方法：*
+```xml
+<property index="xxx" connect="xxx2" explain="xxx">
+  <formatter>
+    <decrypt-num-formatter result-key="mobile" />   
+  </formatter>
+  <sql>select mobile,...</sql>
+</property>
+```
+*输出结果：*
+```
+查询之后的手机号即为解密之后的结果
 ```
 
