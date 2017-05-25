@@ -151,8 +151,29 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 查询之后的手机号即为解密之后的结果
 ```
 
-## 三、插件包
 ### 1、[qdevelop-sensitive-word-filter] 关键词过滤
-> zhuyao 
+> 项目插件pom.xml引用
 
+```xml
+<dependency>
+  <groupId>cn.qdevelop</groupId>
+  <artifactId>qdevelop-sensitive-word-filter</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+</dependency>
+```
+
+> 插件使用配置
+
+```
+插件包内默认带一个敏感辞典；
+需要自定义敏感词时，需要自己项目内新建配置文件： plugin-config/qdevelop-sensitive-words.properties
+每行为一个关键词
+```
+
+
+> JAVA直接调用
+
+```java
+  String returnIncludeSensitiveWords = KeyWordFinder.getInstance().findKeyWord("目标文字");
+```
 
