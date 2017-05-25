@@ -275,10 +275,10 @@ server_port=65500
 
 ```xml
 <property index="insertXXX" connect="xxx1" explain="xxx">
-  <formatter>
+  <param-formatter>
     <!-- 参数content中含有敏感词的话，将参数status设置为0， -->
     <id-generate-parameter param-key="tdt_id" app-id-name="test_demo_table" />   
-  </formatter>
+  </param-formatter>
   <sql>insert test_demo_table(tdt_id,status, ...) value ('$[tdt_id]',$[status], ...)</sql>
 </property>
 
