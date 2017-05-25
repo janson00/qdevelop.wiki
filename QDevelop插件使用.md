@@ -11,7 +11,8 @@
 
 ## 二、系统默认自带插件
 ### 1、[date-formatter] 基于日期类型格式化显示
-*qdevelop-formatter.xml中定义：*
+> *qdevelop-formatter.xml中定义：*
+
 ```xml
 <!--日期类型的数据进行格式化，详见java中SimpleDateFormat的日期格式化配置方式 -->
 <result-formatter name="date-formatter" class="cn.qdevelop.core.formatter.impl.DateStyleFormatter">
@@ -19,7 +20,8 @@
 	<date-style>配置文件中的名称</date-style>
 </result-formatter>
 ```
-*使用方法：*
+> *使用方法：*
+
 ```xml
 <property index="xxx" connect="xxx" explain="xxx">
   <formatter>
@@ -29,13 +31,15 @@
   <sql>select ...</sql>
 </property>
 ```
-*输出结果：*
+> *输出结果：*
+
 ```
 结果集中含有ctime和utime的日期类型的结果，将格式化成“yyyy-MM-dd HH:mm”
 ```
 
 ### 2、[prop-formatter] 基于配置的状态值翻译
-*qdevelop-formatter.xml中定义：*
+> *qdevelop-formatter.xml中定义：*
+
 ```xml
 <!--利用properties配置，数据进行字典对应翻译关系-->
 <result-formatter name="prop-formatter" class="cn.qdevelop.core.formatter.impl.PropTranFormatter">
@@ -43,13 +47,15 @@
 	<prop-key>配置文件中的名称</prop-key>
 </result-formatter>
 ```
-*使用方法：*
+> *使用方法：*
+
 1、src/main/resources/props中的任意一配置文件*.properties中增加一配置
 ```
 status_dict={0:"新建",1:"正常",2:"待审核",3:"删除"}
 src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 ```
 2、sqlConfig中的使用
+
 ```xml
 <property index="xxx" connect="xxx" explain="xxx">
   <formatter>
@@ -59,13 +65,15 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
   <sql>select ...</sql>
 </property>
 ```
-*输出结果：*
+> *输出结果：*
+
 ```
 结果集中根据定义的result-key，新加两列状态翻译值：__status和__src
 ```
 
 ### 3、[left-join-formatter] 夸库／同库 类leftjoin关联查询
-*qdevelop-formatter.xml中定义：*
+> *qdevelop-formatter.xml中定义：*
+
 ```xml
 <!--利用已配置sql模版，进行结果集关联操作，类似leftjoin功能，可轻易实现夸库查询-->
 <result-formatter name="left-join-formatter" class="cn.qdevelop.core.formatter.impl.LeftJoinFormatter">
@@ -75,7 +83,8 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
  	<columns>获取结果集中的对应的字段名,结果集自定义别名采用sql语句as的写法</columns>
 </result-formatter>
 ```
-*使用方法：*
+> *使用方法：*
+
 ```xml
 <property index="test_formatter_index" connect="xxx1" explain="xxx">
   <sql>select id,name,age from user</sql>
@@ -89,19 +98,22 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
   <sql>select uid,...</sql>
 </property>
 ```
-*输出结果：*
+> *输出结果：*
+
 ```
 结果集中新加两列leftjoin结果集之后的值，user_name和age
 ```
 ### 4、[encrypt-num-parameter] 对敏感数据进行加密存储
-*qdevelop-formatter.xml中定义：*
+> *qdevelop-formatter.xml中定义：*
+
 ```xml
 <!-- 对数值参数加密存储，例手机号，身份证，银行卡号等敏感信息 -->
 <param-formatter name="encrypt-num-parameter" class="cn.qdevelop.core.formatter.impl.EncryptNumberFormatter">	
 	<param-key>需要加密的参数key</param-key>	
 </param-formatter>
 ```
-*使用方法：*
+> *使用方法：*
+
 ```xml
 <property index="xxx" connect="xxx2" explain="xxx">
   <param-formatter>
@@ -110,7 +122,8 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
   <sql>insert A(mobile,...) value ($[mobile],...)</sql>
 </property>
 ```
-*输出结果：*
+> *输出结果：*
+
 ```
 请求参数中含有手机号key为mobile时，对手机号进行加密后，再放回请求参数中
 ```
@@ -122,7 +135,8 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 	<result-key>需要解密的结果集字段名</result-key>
 </result-formatter>
 ```
-*使用方法：*
+> *使用方法：*
+
 ```xml
 <property index="xxx" connect="xxx2" explain="xxx">
   <formatter>
@@ -131,8 +145,14 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
   <sql>select mobile,...</sql>
 </property>
 ```
-*输出结果：*
+> *输出结果：*
+
 ```
 查询之后的手机号即为解密之后的结果
 ```
+
+## 三、插件包
+### 1、[qdevelop-sensitive-word-filter] 关键词过滤
+> zhuyao 
+
 
