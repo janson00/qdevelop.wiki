@@ -150,8 +150,7 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 ```
 查询之后的手机号即为解密之后的结果
 ```
-
-### 1、[qdevelop-sensitive-word-filter] 关键词过滤
+## 三、QDevelop独立插件包
 ### 1、[qdevelop-sensitive-word-filter] 关键词过滤
 > *项目插件pom.xml引用*
 
