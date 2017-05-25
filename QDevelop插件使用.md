@@ -78,7 +78,7 @@ src_dict={0:"官方主站",1:"官方移动",2:"三方天猫",3:"三方京东"}
 *使用方法：*
 ```xml
 <property index="test_formatter_index" connect="xxx1" explain="xxx">
-  <sql>select id,name,age from user</sql
+  <sql>select id,name,age from user</sql>
 </property>
 
 <property index="xxx" connect="xxx2" explain="xxx">
